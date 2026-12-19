@@ -1,0 +1,7 @@
+body { font-family: system-ui, sans-serif; background: #fdf3e3; color: #3b2a1a; margin: 0; }
+main { max-width: 640px; margin: 2rem auto; padding: 0 1rem; text-align: center; }
+button { font-size: 1.3rem; padding: .7rem 1.8rem; border: 0; border-radius: 999px; background: #8b4513; color: #fff; cursor: pointer; }
+button:disabled { opacity: .6; }
+.card { background: #fff; border-radius: 12px; padding: 1rem 1.5rem; margin-top: 1.5rem; text-align: left; box-shadow: 0 2px 8px #0002; }
+.error { color: #b00020; }
+aside, footer { margin-top: 1.5rem; font-size: .9rem; }
