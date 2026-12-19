@@ -20,7 +20,7 @@ rem --- Node ---
 where npm >nul 2>nul || (echo [ERROR] Node.js 18+ not found. Install it from https://nodejs.org & exit /b 1)
 
 echo Starting backend in a new window (http://localhost:8080, Swagger: /swagger-ui.html)...
-start "cookie-backend" /D "%~dp0backend" cmd /k "mvn spring-boot:run"
+start "cookie-backend" /D "%~dp0." cmd /k "mvn spring-boot:run"
 
 echo Starting frontend (http://localhost:5173)...
 cd frontend

@@ -8,7 +8,7 @@ A small full-stack demo app: click **Surprise me** and it generates a random coo
 
 | Part | Stack |
 |---|---|
-| `backend/` | Spring Boot 2.6.2 (Java 11), springdoc Swagger UI, Spring Data JPA + H2, Actuator, Log4j2 logging, XStream |
+| repository root (`pom.xml`, `src/`) | Spring Boot 2.6.2 (Java 11), springdoc Swagger UI, Spring Data JPA + H2, Actuator, Log4j2 logging, XStream |
 | `frontend/` | React 18 + Vite 4, axios |
 
 ### API (Swagger UI: http://localhost:8080/swagger-ui.html)
@@ -21,7 +21,7 @@ A small full-stack demo app: click **Surprise me** and it generates a random coo
 | `GET /api/cookies/history` | The 10 most recent cookies |
 | `GET /actuator/health` | Health check (also `info`, `loggers`, `metrics`) |
 
-Logs go to the console and to `backend/logs/cookie-surprise.log` (Log4j2, rolling file). Every `/api` request and every generated cookie is logged.
+Logs go to the console and to `logs/cookie-surprise.log` (Log4j2, rolling file). Every `/api` request and every generated cookie is logged.
 
 ## Run (one command)
 
@@ -39,13 +39,13 @@ On Windows the backend opens in its own "cookie-backend" window (the first start
 
 Manual alternative:
 ```bash
-cd backend  && mvn spring-boot:run
+mvn spring-boot:run
 cd frontend && npm install && npm run dev
 ```
 
 ## Outdated / vulnerable dependencies
 
-Versions below are what Maven / npm actually resolve (checked with `mvn dependency:list` and `package-lock.json`). Where a version is set in `backend/pom.xml` or `frontend/package.json` on purpose, the file is noted. CVE IDs are listed from general knowledge as examples of what a scanner should find. **Treat your scanner's output as the source of truth**, since it may report more, fewer or different CVEs.
+Versions below are what Maven / npm actually resolve (checked with `mvn dependency:list` and `package-lock.json`). Where a version is set in `pom.xml` or `frontend/package.json` on purpose, the file is noted. CVE IDs are listed from general knowledge as examples of what a scanner should find. **Treat your scanner's output as the source of truth**, since it may report more, fewer or different CVEs.
 
 ### Backend (Maven)
 
@@ -85,7 +85,7 @@ Transitive dependencies worth watching: `okio`, `httpcore` 4.4.15, `mxparser` / 
 
 ## Testing a CVE fixer
 
-1. Scan: run your tool against `backend/pom.xml` and `frontend/package.json`.
+1. Scan: run your tool against `pom.xml` and `frontend/package.json`.
 2. Apply its fixes (version bumps, removing the pinned overrides).
 3. Verify the app still works: `run.cmd`, click **Surprise me**, check Swagger and `/actuator/health`.
 
@@ -96,6 +96,6 @@ Things the fixer may hit: Spring Boot 2.6 to 2.7/3.x migration (`javax.*` to `ja
 ```
 cookie-surprise/
 ├── run.cmd / run.sh      one-command launchers
-├── backend/              Spring Boot app (controller, service, model, config)
+├── pom.xml, src/         Spring Boot app (controller, service, model, config)
 └── frontend/             React + Vite app
 ```
